@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>Tic-Tac-Toe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #eef0f7;
+        --card: #ffffff;
+        --cell: #f1f2f8;
+        --text: #262b3d;
+        --muted: #8990a6;
+        --x: #5b6cff;
+        --o: #ff5d7a;
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        font-family: "Fredoka", sans-serif;
+        color: var(--text);
+        user-select: none;
+        background: radial-gradient(120% 80% at 50% 0%, #f7f8fc, var(--bg));
+        display: grid;
+        place-items: center;
+        padding: 20px;
+      }
+
+      .game {
+        width: 100%;
+        max-width: 380px;
+        background: var(--card);
+        border-radius: 30px;
+        padding: 26px;
+        box-shadow: 0 30px 60px -28px rgba(40, 46, 80, 0.35);
+      }
+
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .reset {
+        border: none;
+        background: var(--cell);
+        color: var(--muted);
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition: 0.2s var(--ease);
+      }
+      .reset:active {
+        transform: scale(0.9) rotate(-30deg);
+      }
+      .reset svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .score {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .score div {
+        flex: 1;
+        background: var(--cell);
+        border-radius: 16px;
+        padding: 10px;
+        text-align: center;
+      }
+      .score .lab {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.06em;
+      }
+      .score .num {
+        font-size: 1.4rem;
+        font-weight: 700;
+        line-height: 1.1;
+      }
+      .score .x .lab {
+        color: var(--x);
+      }
+      .score .o .lab {
+        color: var(--o);
+      }
+
+      .turn {
+        text-align: center;
+        font-weight: 600;
+        font-size: 1.05rem;
+        margin-bottom: 14px;
+        color: var(--muted);
+        min-height: 1.4rem;
+      }
+      .turn b {
+        color: var(--text);
+      }
+      .turn .mx {
+        color: var(--x);
+      }
+      .turn .mo {
+        color: var(--o);
+      }
+
+      .board {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .cell {
+        aspect-ratio: 1;
+        background: var(--cell);
+        border-radius: 18px;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition:
+          transform 0.12s var(--ease),
+          background 0.2s;
+      }
+      .cell:active {
+        transform: scale(0.95);
+      }
+      .cell.win {
+        animation: pop 0.4s var(--ease);
+      }
+      .cell.win.x {
+        background: rgba(91, 108, 255, 0.16);
+      }
+      .cell.win.o {
+        background: rgba(255, 93, 122, 0.16);
+      }
+      @keyframes pop {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .mark {
+        width: 60%;
+        height: 60%;
+      }
+      .mark line,
+      .mark circle {
+        fill: none;
+        stroke-width: 13;
+        stroke-linecap: round;
+        stroke-dasharray: 100;
+        stroke-dashoffset: 100;
+        animation: draw 0.32s var(--ease) forwards;
+      }
+      .mark.x line {
+        stroke: var(--x);
+      }
+      .mark.x line:nth-child(2) {
+        animation-delay: 0.12s;
+      }
+      .mark.o circle {
+        stroke: var(--o);
+      }
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      .newgame {
+        width: 100%;
+        margin-top: 18px;
+        border: none;
+        font-family: inherit;
+        font-weight: 600;
+        font-size: 1rem;
+        color: #fff;
+        padding: 15px;
+        border-radius: 16px;
+        cursor: pointer;
+        background: var(--text);
+        transition: 0.2s var(--ease);
+      }
+      .newgame:active {
+        transform: scale(0.98);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="game">
+      <div class="top">
+        <h1>Tic-Tac-Toe</h1>
+        <button class="reset" id="reset" aria-label="Reset scores">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 12a9 9 0 1 0 3-6.7" />
+            <path d="M3 4v4h4" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="score">
+        <div class="x">
+          <div class="lab">PLAYER X</div>
+          <div class="num" id="sx">0</div>
+        </div>
+        <div>
+          <div class="lab">DRAWS</div>
+          <div class="num" id="sd">0</div>
+        </div>
+        <div class="o">
+          <div class="lab">PLAYER O</div>
+          <div class="num" id="so">0</div>
+        </div>
+      </div>
+
+      <div class="turn" id="turn"></div>
+      <div class="board" id="board"></div>
+      <button class="newgame" id="newgame">New game</button>
+    </div>
+
+    <script>
+      const WINS = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6],
+      ];
+      const SVG = {
+        X: '<svg class="mark x" viewBox="0 0 100 100"><line pathLength="100" x1="24" y1="24" x2="76" y2="76"/><line pathLength="100" x1="76" y1="24" x2="24" y2="76"/></svg>',
+        O: '<svg class="mark o" viewBox="0 0 100 100"><circle pathLength="100" cx="50" cy="50" r="28"/></svg>',
+      };
+      const board = document.getElementById("board"),
+        turnEl = document.getElementById("turn");
+      let cells = [],
+        state,
+        current,
+        over,
+        scores = { X: 0, O: 0, D: 0 };
+
+      function buildBoard() {
+        board.innerHTML = "";
+        cells = [];
+        for (let i = 0; i < 9; i++) {
+          const c = document.createElement("div");
+          c.className = "cell";
+          c.dataset.i = i;
+          c.addEventListener("click", () => play(i));
+          board.appendChild(c);
+          cells.push(c);
+        }
+      }
+      function newGame() {
+        state = Array(9).fill(null);
+        current = "X";
+        over = false;
+        cells.forEach((c) => {
+          c.innerHTML = "";
+          c.className = "cell";
+        });
+        setTurn();
+      }
+      function setTurn() {
+        turnEl.innerHTML = `<b class="m${current.toLowerCase()}">${current}</b>'s turn`;
+      }
+      function play(i) {
+        if (over || state[i]) return;
+        state[i] = current;
+        cells[i].innerHTML = SVG[current];
+        if (navigator.vibrate) navigator.vibrate(10);
+        const line = WINS.find((w) => w.every((k) => state[k] === current));
+        if (line) {
+          over = true;
+          line.forEach((k) =>
+            cells[k].classList.add("win", current.toLowerCase()),
+          );
+          scores[current]++;
+          document.getElementById("s" + current.toLowerCase()).textContent =
+            scores[current];
+          turnEl.innerHTML = `<b class="m${current.toLowerCase()}">${current}</b> wins! 🎉`;
+          if (navigator.vibrate) navigator.vibrate([60, 40, 60]);
+          return;
+        }
+        if (state.every(Boolean)) {
+          over = true;
+          scores.D++;
+          document.getElementById("sd").textContent = scores.D;
+          turnEl.innerHTML = "It's a draw 🤝";
+          return;
+        }
+        current = current === "X" ? "O" : "X";
+        setTurn();
+      }
+
+      document.getElementById("newgame").addEventListener("click", newGame);
+      document.getElementById("reset").addEventListener("click", () => {
+        scores = { X: 0, O: 0, D: 0 };
+        ["x", "o", "d"].forEach(
+          (k) => (document.getElementById("s" + k).textContent = 0),
+        );
+        newGame();
+        if (navigator.vibrate) navigator.vibrate(12);
+      });
+
+      buildBoard();
+      newGame();
+    </script>
+  </body>
+</html>
